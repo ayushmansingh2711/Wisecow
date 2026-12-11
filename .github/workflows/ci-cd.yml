@@ -8,26 +8,6 @@ on:
 
 jobs:
   build-and-push:
-    deploy:
-    needs: build-and-push
-    runs-on: self-hosted
-
-    steps:
-      - name: Checkout Code
-        uses: actions/checkout@v4
-
-      - name: Check Kubernetes
-        run: kubectl get nodes
-
-      - name: Deploy Application
-        run: |
-          kubectl apply -f deployment.yaml
-          kubectl apply -f service.yaml
-
-          kubectl set image deployment/wisecow \
-            wisecow=${{ secrets.DOCKER_USERNAME }}/wisecow:${{ github.sha }}
-
-          kubectl rollout status deployment/wisecow --timeout=180s
     runs-on: ubuntu-latest
 
     steps:
@@ -48,3 +28,24 @@ jobs:
           tags: |
             ${{ secrets.DOCKER_USERNAME }}/wisecow:latest
             ${{ secrets.DOCKER_USERNAME }}/wisecow:${{ github.sha }}
+
+  deploy:
+    needs: build-and-push
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Check Kubernetes
+        run: kubectl get nodes
+
+      - name: Deploy Application
+        run: |
+          kubectl apply -f deployment.yaml
+          kubectl apply -f service.yaml
+
+          kubectl set image deployment/wisecow \
+            wisecow=${{ secrets.DOCKER_USERNAME }}/wisecow:${{ github.sha }}
+
+          kubectl rollout status deployment/wisecow --timeout=180s
