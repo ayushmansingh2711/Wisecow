@@ -29,17 +29,5 @@ Deploy the wisecow application as a k8s app
 
 
 ## Project Structure 
-wisecow/
-├── .github/
-│   └── workflows/
-│       └── ci-cd.yml
-├── tls/                 (Git ignored)
-│   ├── tls.crt
-│   └── tls.key
-├── .gitignore
-├── wisecow.sh
-├── Dockerfile
-├── deployment.yaml
-├── service.yaml
-├── ingress.yaml
-└── README.md
+<img width="741" height="552" alt="Screenshot from 2026-12-11 14-42-37" src="https://github.com/user-attachments/assets/216c0c55-f1b7-4dd5-bbdb-b4d0ca2aa9f2" />
+
