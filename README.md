@@ -26,3 +26,20 @@ Deploy the wisecow application as a k8s app
 1. Github repo containing the app with corresponding dockerfile, k8s manifest, any other artifacts needed.
 2. Github repo with corresponding github action.
 3. Github repo should be kept private and the access should be enabled for following github IDs: nyrahul
+
+
+## Project Structure 
+wisecow/
+├── .github/
+│   └── workflows/
+│       └── ci-cd.yml
+├── tls/                 (Git ignored)
+│   ├── tls.crt
+│   └── tls.key
+├── .gitignore
+├── wisecow.sh
+├── Dockerfile
+├── deployment.yaml
+├── service.yaml
+├── ingress.yaml
+└── README.md
